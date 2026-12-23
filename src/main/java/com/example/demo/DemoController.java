@@ -60,7 +60,7 @@ public class DemoController {
     }
 
     @DeleteMapping("/api/items/{id}")
-    public ResponseEntity> deleteItem(@PathVariable Long id) {
+    public ResponseEntity<Map<String, Object>> deleteItem(@PathVariable Long id) {
         Item removed = items.remove(id);
         if (removed == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
